@@ -42,7 +42,9 @@ Start with the small [replay driver](src/replay.py). The [measured engine](src/e
 
 [Open in Colab](https://colab.research.google.com/github/shiva-kumar-1319/LLM-Inference-Engine/blob/main/notebooks/demo.ipynb) · [View source](notebooks/demo.ipynb)
 
-Choose **Runtime → Change runtime type → T4 GPU**, then **Run all** in a fresh session. Setup installs the pinned CUDA stack in an isolated environment so Colab's preinstalled TorchAudio stays separate. The first run downloads several GB.
+**Kaggle** — Create a notebook, choose **File → Import Notebook**, import the [demo](notebooks/demo.ipynb), enable **Internet** and **GPU T4 x2**, then **Run All**. The demo exposes only GPU 0. The verified run used PyTorch 2.12.0+cu126, TorchVision 0.27.0+cu126, Transformers 5.15.1 and Triton 3.7.0. All 16 demo tokens matched single-request Qwen.
+
+**Colab** — Choose **Runtime → Change runtime type → T4 GPU**, then **Run all** in a fresh session. Setup installs the pinned CUDA stack in an isolated environment so Colab's preinstalled TorchAudio stays separate. The first run downloads several GB.
 
 The second cell recomputes historical metrics from the archived traces. The last cell runs live inference and checks 16 tokens against greedy Qwen on the same GPU. Only the last cell generates new tokens.
 
