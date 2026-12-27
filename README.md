@@ -42,11 +42,20 @@ Start with the small [replay driver](src/replay.py). The [measured engine](src/e
 
 [Open in Colab](https://colab.research.google.com/github/shiva-kumar-1319/LLM-Inference-Engine/blob/main/notebooks/demo.ipynb) · [View source](notebooks/demo.ipynb)
 
-**Kaggle** — Create a notebook, choose **File → Import Notebook**, import the [demo](notebooks/demo.ipynb), enable **Internet** and **GPU T4 x2**, then **Run All**. The demo exposes only GPU 0. The verified run used PyTorch 2.12.0+cu126, TorchVision 0.27.0+cu126, Transformers 5.15.1 and Triton 3.7.0. All 16 demo tokens matched single-request Qwen.
+**Kaggle** — Create a notebook, choose **File → Import Notebook**, import the [demo](notebooks/demo.ipynb), enable **Internet** and **GPU T4 x2**, then **Run All**. The demo exposes only GPU 0. The verified run used PyTorch 2.12.0+cu126, TorchVision 0.27.0+cu126, Transformers 5.15.1 and Triton 3.7.0. 
 
 **Colab** — Choose **Runtime → Change runtime type → T4 GPU**, then **Run all** in a fresh session. Setup installs the pinned CUDA stack in an isolated environment so Colab's preinstalled TorchAudio stays separate. The first run downloads several GB.
 
-The second cell recomputes historical metrics from the archived traces. The last cell runs live inference and checks 16 tokens against greedy Qwen on the same GPU. Only the last cell generates new tokens.
+The notebook generates fresh single-request greedy references and times three optimized runs of each public workload. It saves references, outputs, timestamps and peak allocation to `live-results.json` in Kaggle Working or Colab /content. Download it before ending the session.
+
+### Live Kaggle results
+
+Metric | Trial 1 | Trial 2 | Trial 3 | Median
+---|---:|---:|---:|---:
+Burst P95 TTFT (ms) | 822.56 | 827.11 | 828.09 | **827.11**
+Pressure P95 worst ITG (ms) | 21.84 | 22.14 | 20.39 | **21.84**
+
+All 1,824 token comparisons matched across the repeated trials (608 output positions per pair). These are local in-process callback timings on one Tesla T4. The FIFO comparisons above come from a separate historical run. No FIFO speedup is inferred from this Kaggle run.
 
 ## What failed
 
