@@ -40,7 +40,11 @@ Start with the small [replay driver](src/replay.py). The [measured engine](src/e
 
 ## Try inference
 
-Open [the demo](notebooks/demo.ipynb) in a fresh Linux Colab T4 session. Run the setup cell, restart the session if packages were already imported, then run the remaining cells. The demo loads the pinned model and generates tokens from a new prompt. It does not reproduce the competition workload. The GPU environment requires a CUDA 12.6 compatible driver.
+[Open in Colab](https://colab.research.google.com/github/shiva-kumar-1319/LLM-Inference-Engine/blob/main/notebooks/demo.ipynb) · [View source](notebooks/demo.ipynb)
+
+Choose **Runtime → Change runtime type → T4 GPU**, then **Run all** in a fresh session. Setup installs the pinned CUDA stack in an isolated environment so Colab's preinstalled TorchAudio stays separate. The first run downloads several GB.
+
+The second cell recomputes historical metrics from the archived traces. The last cell runs live inference and checks 16 tokens against greedy Qwen on the same GPU. Only the last cell generates new tokens.
 
 ## What failed
 
