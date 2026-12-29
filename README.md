@@ -1,21 +1,40 @@
 # LLM Inference Engine
 
-**8.50× faster first-token response on Burst · 12.00× shorter worst gaps on Pressure**  
-Qwen2.5-1.5B in FP16 on one NVIDIA Tesla T4, compared with a local FIFO baseline.
+**837.51 ms Burst P95 TTFT · 23.42 ms Pressure P95 worst ITG**
 
-![Burst and Pressure performance](results/latency.svg)
+Stage 18 achieved **9.18×** and **17.95×** speedups over FIFO, respectively, with Qwen2.5-1.5B in FP16 on one Google Colab Tesla T4.
 
-The corrected engine matched FIFO on **1,824 of 1,824 output tokens** across three public practice replays. These are local measurements. They do not predict private scores or guarantee identical outputs on new prompts.
+![Colab T4 comparison of FIFO, Stage 18 and ablation](results/latency.svg)
 
-## Check the numbers
+## Final Colab results
 
-From the repository root, run the CPU check with Python 3.10 or later. No packages or model download required.
+| Variant | Burst P95 TTFT | Pressure P95 worst ITG | Exact requests |
+|---|---:|---:|---:|
+| FIFO | 7,686.055 ms | 420.457 ms | 72/72 |
+| **Stage 18** | **837.509 ms** | **23.418 ms** | **72/72** |
+| Ablation | 828.567 ms | 24.185 ms | 72/72 |
+
+Each variant ran three times on each public workload, with the order rotated between trials. Stage 18 matched all **1,824/1,824** greedy token comparisons, including repeated trials. Speedup divides the FIFO median by the Stage 18 median on the same workload.
+
+Removing cache-hit priority reduced Burst TTFT by 8.94 ms but increased the worst Pressure gap by 0.77 ms. The headline uses the same optimized variant for both metrics.
+
+[Full Colab measurement summary](results/colab-summary.json) · [Stage 18 research notes](research/Stage18.md)
+
+## Reproduce the comparison
+
+[Open in Colab](https://colab.research.google.com/github/shiva-kumar-1319/LLM-Inference-Engine/blob/main/notebooks/demo.ipynb) · [Notebook source](notebooks/demo.ipynb)
+
+Choose **Runtime → Change runtime type → T4 GPU**, then **Run all**. The notebook installs the pinned packages in an isolated environment, generates single-request references and downloads the new run’s `practice.json`.
+
+From the repository root in a T4 environment with [requirements.txt](requirements.txt) installed, run the same comparison with one command.
 
 ```bash
-python benchmarks/validate.py
+python replay.py
 ```
 
-The [validator](benchmarks/validate.py) verifies the frozen engine checksum, compares token sequences and reconstructs each metric from [saved callback times](results/replay.json). Burst measures arrival to first token. Pressure takes the largest consecutive gap for each of four steady streams. Both use nearest-rank P95 per run, then the median of three runs.
+Run `python audit9.py results/practice.json` to check the newly generated raw file. The final Colab summary records the observed medians and original file checksum. The earlier [callback archive](results/replay.json) and [CPU validator](benchmarks/validate.py) cover a separate historical run.
+
+Burst measures scheduled arrival to first token. Pressure takes each steady stream’s largest consecutive token gap. Both use nearest-rank P95 per run, then the median of three runs. These public measurements use in-process callbacks. Private judge scores remain unknown.
 
 ## How it works
 
@@ -29,7 +48,7 @@ flowchart LR
  E -->|More tokens| G
 ```
 
-Start with the small [replay driver](src/replay.py). The [measured engine](src/engine.py) stays byte-identical to the T4 experiment, including its historical policy switches. Read these sections in order.
+Start with the small [replay driver](replay.py). The [measured engine](src/engine.py) stays byte-identical to the T4 experiment, including its historical policy switches. Read these sections in order.
 
 | Component | Design decision |
 |---|---|
@@ -38,28 +57,9 @@ Start with the small [replay driver](src/replay.py). The [measured engine](src/e
 | [Decode](src/engine.py#L112) | Capture several shapes so repeated steps reuse GPU buffers and kernel launches. |
 | [Verification](src/engine.py#L762) | For selected decisions with a top-two logit gap at most 0.03125, replay the prefix in 128-token chunks before emitting. This threshold is empirical. |
 
-## Try inference
+## Limits
 
-[Open in Colab](https://colab.research.google.com/github/shiva-kumar-1319/LLM-Inference-Engine/blob/main/notebooks/demo.ipynb) · [View source](notebooks/demo.ipynb)
-
-**Kaggle** — Create a notebook, choose **File → Import Notebook**, import the [demo](notebooks/demo.ipynb), enable **Internet** and **GPU T4 x2**, then **Run All**. The demo exposes only GPU 0. The verified run used PyTorch 2.12.0+cu126, TorchVision 0.27.0+cu126, Transformers 5.15.1 and Triton 3.7.0. 
-
-**Colab** — Choose **Runtime → Change runtime type → T4 GPU**, then **Run all** in a fresh session. Setup installs the pinned CUDA stack in an isolated environment so Colab's preinstalled TorchAudio stays separate. The first run downloads several GB.
-
-The notebook generates fresh single-request greedy references and times three optimized runs of each public workload. It saves references, outputs, timestamps and peak allocation to `live-results.json` in Kaggle Working or Colab /content. Download it before ending the session.
-
-### Live Kaggle results
-
-Metric | Trial 1 | Trial 2 | Trial 3 | Median
----|---:|---:|---:|---:
-Burst P95 TTFT (ms) | 822.56 | 827.11 | 828.09 | **827.11**
-Pressure P95 worst ITG (ms) | 21.84 | 22.14 | 20.39 | **21.84**
-
-All 1,824 token comparisons matched across the repeated trials (608 output positions per pair). These are local in-process callback timings on one Tesla T4. The FIFO comparisons above come from a separate historical run. No FIFO speedup is inferred from this Kaggle run.
-
-## What failed
-
-The first Stage 18 candidate missed tokens on two mixed traces. The correction used those failures during development. The corrected run still missed the 950 ms and 25 ms targets, and disabling cache-hit priority was slightly faster in this replay. A separate mixed Pressure trace reached 328.17 ms. See the [experiment record](research/Stage18.md) for the trade-offs.
+The first Stage 18 candidate failed token checks on two mixed traces. Those traces informed the correction. A separate mixed Pressure trace reached 328.17 ms, so the public pair does not establish a worst-case guarantee.
 
 ## Research log
 

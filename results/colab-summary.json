@@ -1,0 +1,55 @@
+{
+  "source": "Colab Tesla T4 public practice audit, medians of three trials per variant per workload",
+  "units": "ms except peak memory in MiB",
+  "raw_bytes": 378873,
+  "raw_sha256": "1de1e43903f1686deaf4cc236cd88668cb7ec4ad2c8c4340573bf8af331b9d73",
+  "burst": {
+    "baseline": {
+      "ttft": 7686.055,
+      "makespan": 11759.467,
+      "exact_requests": 36,
+      "median_peak_MiB": 5111.38,
+      "passes": true
+    },
+    "optimized": {
+      "ttft": 837.509,
+      "makespan": 1507.498,
+      "exact_requests": 36,
+      "median_peak_MiB": 5097.85,
+      "passes": true
+    },
+    "ablation": {
+      "ttft": 828.567,
+      "makespan": 1501.29,
+      "exact_requests": 36,
+      "median_peak_MiB": 5097.85,
+      "passes": true
+    }
+  },
+  "pressure": {
+    "baseline": {
+      "ttft": 12492.912,
+      "makespan": 13873.22,
+      "itg": 420.457,
+      "exact_requests": 36,
+      "median_peak_MiB": 5124.88,
+      "passes": true
+    },
+    "optimized": {
+      "ttft": 1932.466,
+      "makespan": 2559.771,
+      "itg": 23.418,
+      "exact_requests": 36,
+      "median_peak_MiB": 5191.93,
+      "passes": true
+    },
+    "ablation": {
+      "ttft": 1927.017,
+      "makespan": 2557.745,
+      "itg": 24.185,
+      "exact_requests": 36,
+      "median_peak_MiB": 5191.93,
+      "passes": true
+    }
+  }
+}

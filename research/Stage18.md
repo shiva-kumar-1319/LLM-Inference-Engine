@@ -8,7 +8,8 @@ Public practice results in milliseconds. Different hosts and runs are listed sep
 
 Checkpoint | Burst P95 TTFT | Pressure P95 worst gap | Context
 ---|---:|---:|---
-Corrected | 962.45 | 25.74 | Fresh public replay
+Final Colab | 837.51 | 23.42 | Paired public replay
+Earlier Colab | 962.45 | 25.74 | Historical replay
 
 ![Final Stage 18 comparison for context](../results/latency.svg)
 

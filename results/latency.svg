@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 238" font-family="sans-serif" fill="#e6edf3"><rect width="860" height="238" rx="12" fill="#101c30"/>
 <text x="22" y="36" font-size="20">Burst · P95 TTFT (ms)</text>
-<text x="22" y="81">FIFO</text><rect x="108" y="66" width="225.00" height="17" rx="3" fill="#94a3b8"/><text x="416" y="81" text-anchor="end">8178.28</text>
-<text x="22" y="128">Stage 18</text><rect x="108" y="113" width="26.48" height="17" rx="3" fill="#43dfbc"/><text x="416" y="128" text-anchor="end">962.45</text>
-<text x="22" y="175">Ablation</text><rect x="108" y="160" width="26.29" height="17" rx="3" fill="#7fbaff"/><text x="416" y="175" text-anchor="end">955.66</text>
+<text x="22" y="81">FIFO</text><rect x="108" y="66" width="225.00" height="17" rx="3" fill="#94a3b8"/><text x="416" y="81" text-anchor="end">7686.06</text>
+<text x="22" y="128">Stage 18</text><rect x="108" y="113" width="24.52" height="17" rx="3" fill="#43dfbc"/><text x="416" y="128" text-anchor="end">837.51</text>
+<text x="22" y="175">Ablation</text><rect x="108" y="160" width="24.26" height="17" rx="3" fill="#7fbaff"/><text x="416" y="175" text-anchor="end">828.57</text>
 <text x="450" y="36" font-size="20">Pressure · P95 worst gap (ms)</text>
-<text x="450" y="81">FIFO</text><rect x="536" y="66" width="225.00" height="17" rx="3" fill="#94a3b8"/><text x="844" y="81" text-anchor="end">308.91</text>
-<text x="450" y="128">Stage 18</text><rect x="536" y="113" width="18.75" height="17" rx="3" fill="#43dfbc"/><text x="844" y="128" text-anchor="end">25.74</text>
-<text x="450" y="175">Ablation</text><rect x="536" y="160" width="17.71" height="17" rx="3" fill="#7fbaff"/><text x="844" y="175" text-anchor="end">24.32</text>
-<text x="22" y="218" fill="#bfccdf" font-size="14">Single Tesla T4 · Median of three runs · Independent scales · Lower is better</text></svg>
+<text x="450" y="81">FIFO</text><rect x="536" y="66" width="225.00" height="17" rx="3" fill="#94a3b8"/><text x="844" y="81" text-anchor="end">420.46</text>
+<text x="450" y="128">Stage 18</text><rect x="536" y="113" width="12.53" height="17" rx="3" fill="#43dfbc"/><text x="844" y="128" text-anchor="end">23.42</text>
+<text x="450" y="175">Ablation</text><rect x="536" y="160" width="12.94" height="17" rx="3" fill="#7fbaff"/><text x="844" y="175" text-anchor="end">24.18</text>
+<text x="22" y="218" fill="#bfccdf" font-size="14">Colab Tesla T4 · Median of three runs · Independent scales · Lower is better</text></svg>
