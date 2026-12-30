@@ -4,6 +4,8 @@
 
 Stage 18 achieved **9.18×** and **17.95×** speedups over FIFO, respectively, with Qwen2.5-1.5B in FP16 on one Google Colab Tesla T4.
 
+Across three public replays per workload, the engine matched **1,824/1,824 reference tokens**. [View benchmark results](#final-colab-results) · [Run the Colab demo](https://colab.research.google.com/github/shiva-kumar-1319/LLM-Inference-Engine/blob/main/notebooks/demo.ipynb)
+
 ![Colab T4 comparison of FIFO, Stage 18 and ablation](results/latency.svg)
 
 ## Final Colab results
